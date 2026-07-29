@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract immigration legal illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#07144F"/>
+      <stop offset=".58" stop-color="#0F2486"/>
+      <stop offset="1" stop-color="#66c8b3"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F1C453"/>
+      <stop offset="1" stop-color="#B7791F"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020924" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <circle cx="204" cy="120" r="210" fill="#6e24ac" opacity=".18"/>
+  <circle cx="1060" cy="690" r="270" fill="#D6A23A" opacity=".12"/>
+  <path d="M0 690C230 590 390 760 620 650S970 530 1200 650V800H0Z" fill="#fff" opacity=".06"/>
+  <g filter="url(#shadow)">
+    <rect x="210" y="118" width="780" height="564" rx="44" fill="#F9FFFF" fill-opacity=".97"/>
+    <rect x="246" y="154" width="708" height="492" rx="28" fill="#EEF3FF"/>
+    <path d="M246 236H954" stroke="#D5DFF5" stroke-width="2"/>
+    <circle cx="286" cy="195" r="9" fill="#D6A23A"/>
+    <circle cx="318" cy="195" r="9" fill="#0F2486" opacity=".35"/>
+    <circle cx="350" cy="195" r="9" fill="#0F2486" opacity=".2"/>
+    <g fill="none" stroke="#0F2486" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M360 515c90-168 272-219 470-145" stroke-dasharray="2 38"/>
+  <path d="m755 302 106 45-106 45 28-45z" fill="#D6A23A" stroke="#B7791F"/>
+  <path d="M365 330h180v220H365z" fill="#fff"/>
+  <path d="M405 390h100M405 435h78M405 480h88"/>
+</g>
+  </g>
+  <path d="M920 92h92M966 46v92" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+</svg>

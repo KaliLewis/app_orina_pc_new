@@ -10,11 +10,27 @@
     letter-spacing: 0;
 }
 
+/* Use more of large displays while retaining the existing responsive gutters. */
+.public-site .max-w-7xl {
+    max-width: 107rem;
+}
+
 .orina-hero-shell {
     background:
         linear-gradient(135deg, rgba(249, 255, 255, 0.94), rgba(245, 247, 251, 0.88)),
         radial-gradient(circle at 12% 18%, rgba(229, 161, 135, 0.3), transparent 30%),
         radial-gradient(circle at 86% 8%, rgba(15, 36, 134, 0.16), transparent 28%);
+}
+
+.orina-hero-photo {
+    position: absolute;
+    inset: 0 0 0 34%;
+    background-position: center right;
+    background-size: cover;
+    opacity: 0.11;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.65) 38%, #000 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.65) 38%, #000 100%);
 }
 
 .orina-image-frame {
@@ -54,17 +70,17 @@
 }
 
 .orina-reveal {
-    opacity: 0;
-    transform: translateY(22px);
+    opacity: 0.12;
+    transform: translate3d(0, var(--reveal-y, 14px), 0);
     transition:
-        opacity 520ms ease,
-        transform 520ms ease;
+        opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
 }
 
 .orina-reveal.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {

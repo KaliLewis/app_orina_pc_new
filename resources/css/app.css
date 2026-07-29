@@ -1,5 +1,4 @@
 @import "./orina-homepage-additions.css";
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -15,4 +14,593 @@
 
 body {
     text-rendering: optimizeLegibility;
+    background-image: linear-gradient(180deg, #f9ffff 0%, #f7f9fc 100%);
+}
+
+main > div,
+main > section {
+    isolation: isolate;
+}
+
+.footer-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.footer-link::before {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 9999px;
+    background: #d6a23a;
+    content: "";
+    opacity: 0.75;
+}
+
+.footer-link:hover {
+    color: #fff;
+    transform: translateX(0.2rem);
+}
+
+.footer-contact-icon {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(214, 162, 58, 0.35);
+    color: #d6a23a;
+}
+
+.svg-inline--fa {
+    width: 1em;
+    height: 1em;
+}
+
+.consultation-editor .ql-toolbar.ql-snow {
+    border-color: #cbd5e1;
+    border-radius: 0.375rem 0.375rem 0 0;
+    background: #f8fafc;
+}
+
+.consultation-editor .ql-container.ql-snow {
+    height: auto;
+    min-height: 10rem;
+    border-color: #cbd5e1;
+    border-radius: 0 0 0.375rem 0.375rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.consultation-editor .ql-editor {
+    height: auto;
+    min-height: 10rem;
+    line-height: 1.65;
+}
+
+.admin-rich-editor .ql-toolbar.ql-snow {
+    border-color: #cbd5e1;
+    border-radius: 0.5rem 0.5rem 0 0;
+    background: #f8fafc;
+}
+
+.admin-rich-editor .ql-container.ql-snow {
+    min-height: 18rem;
+    border-color: #cbd5e1;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: white;
+    font-family: inherit;
+}
+
+.admin-rich-editor .ql-editor {
+    min-height: 18rem;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+}
+
+.managed-rich-content {
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.managed-rich-content > * + * {
+    margin-top: 1.25rem;
+}
+
+body .managed-rich-content :is(h2, h3) {
+    color: #0f172a;
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-transform: none;
+}
+
+.managed-rich-content h2 {
+    margin-top: 2.5rem;
+    font-size: 1.75rem;
+}
+
+.managed-rich-content h3 {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+}
+
+.managed-rich-content :is(ul, ol) {
+    display: grid;
+    gap: 0.65rem;
+    padding-left: 1.5rem;
+}
+
+.managed-rich-content ul {
+    list-style: disc;
+}
+
+.managed-rich-content ol {
+    list-style: decimal;
+}
+
+.managed-rich-content blockquote {
+    border-left: 4px solid #d6a23a;
+    background: #fbfaf6;
+    padding: 1rem 1.25rem;
+    color: #334155;
+    font-style: italic;
+}
+
+.managed-rich-content a {
+    color: #0f2486;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.managed-rich-content img {
+    display: block;
+    width: 100%;
+    max-height: 42rem;
+    margin: 2rem auto;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+.admin-rich-editor .ql-editor img {
+    width: 100%;
+    max-height: 28rem;
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+@media (max-width: 639px) {
+    .admin-rich-editor .ql-toolbar.ql-snow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding: 0.5rem;
+    }
+
+    .admin-rich-editor .ql-toolbar.ql-snow .ql-formats {
+        display: inline-flex;
+        flex-wrap: wrap;
+        margin-right: 0;
+    }
+}
+
+.password-input-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.password-input-wrap > input {
+    width: 100%;
+    padding-right: 3rem;
+}
+
+.password-visibility-toggle {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    display: grid;
+    height: 2.25rem;
+    width: 2.25rem;
+    transform: translateY(-50%);
+    place-items: center;
+    border-radius: 0.5rem;
+    color: #0f2486;
+    transition: background-color 150ms ease;
+}
+
+.password-visibility-toggle:hover {
+    background: #eef2ff;
+}
+
+/* Reference-template visual system */
+:root {
+    --orina-navy: #0f2486;
+    --orina-navy-dark: #0a1a67;
+    --orina-purple: #223389;
+    --orina-purple-soft: #7897dc;
+    --orina-lavender: #f5f7fb;
+    --orina-lavender-deep: #e9effa;
+    --orina-gold: #b7791f;
+    --orina-ink: #0f172a;
+    --orina-body: #334155;
+    --orina-heading: "Barlow Condensed", Impact, sans-serif;
+}
+
+.public-site {
+    color: var(--orina-body);
+    background: #fffefe;
+    font-family: "Inter", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.public-site ::selection {
+    color: #fff;
+    background: var(--orina-purple);
+}
+
+.public-site :is(h1, h2, h3, .font-serif) {
+    font-family: var(--orina-heading);
+}
+
+.public-site :is(h1, h2) {
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 0.94;
+    text-transform: uppercase;
+}
+
+.public-site h3 {
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.public-site :is(h1, h2, h3, h4, p, a, button, li, label, span) {
+    overflow-wrap: anywhere;
+}
+
+.public-site :is(.grid, .flex) > * {
+    min-width: 0;
+}
+
+.public-site :is(.max-w-7xl, .max-w-6xl) {
+    max-width: 82.5rem;
+}
+
+/* Keep the original brand header while adopting the template's roomier rhythm. */
+.public-site > header > nav {
+    min-height: 6.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.public-site > header > nav > a img {
+    width: auto;
+    height: 4.25rem;
+    filter: none;
+}
+
+.public-site > header > nav > div > button[data-consultation-trigger] {
+    min-width: 9rem;
+    border: 2px solid var(--orina-gold);
+    border-radius: 5rem 5rem 0 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Broad surface, image, card, and button styling shared by every public page. */
+.public-site .orina-home {
+    --orina-navy: #0f2486;
+    --orina-blue: #223389;
+    --orina-gold: #b7791f;
+    --orina-gold-light: #d6a23a;
+    --orina-ink: #0f172a;
+    background: #f9ffff;
+}
+
+.public-site .orina-hero-shell {
+    min-height: 46.5rem;
+    display: grid;
+    align-items: center;
+    background:
+        radial-gradient(circle at 72% 80%, rgba(15, 36, 134, 0.16), transparent 30%),
+        linear-gradient(115deg, #f9ffff 0%, #f5f7fb 60%, #eef2ff 100%);
+}
+
+.public-site .orina-hero-shell::before {
+    position: absolute;
+    width: 48rem;
+    height: 61rem;
+    left: -18rem;
+    top: -25rem;
+    border: 2px solid rgba(255, 255, 255, 0.88);
+    border-radius: 46% 54% 58% 42% / 36% 44% 56% 64%;
+    background: linear-gradient(145deg, rgba(255,255,255,.62), rgba(81,112,184,.24));
+    box-shadow: 0 0 20px rgba(255,255,255,.75), inset 0 0 26px rgba(55,90,170,.24);
+    content: "";
+    transform: rotate(28deg);
+}
+
+.public-site .orina-hero-shell h1 {
+    color: var(--orina-purple);
+    font-size: clamp(4rem, 7vw, 7.75rem);
+}
+
+.public-site .orina-hero-shell p {
+    color: var(--orina-navy);
+}
+
+.public-site main section {
+    position: relative;
+}
+
+.public-site .orina-image-frame {
+    border-radius: 0;
+    background: var(--orina-purple-soft);
+}
+
+.public-site .orina-card-hover {
+    border-radius: 0;
+    border-color: rgba(47, 76, 155, 0.16);
+    box-shadow: none;
+}
+
+.public-site .orina-card-hover:hover {
+    border-color: var(--orina-purple-soft);
+    box-shadow: 0 24px 40px rgba(18, 42, 91, 0.16);
+    transform: translateY(-8px);
+}
+
+.public-site main :is(a, button)[class*="bg-[#0F2486]"],
+.public-site main :is(a, button)[class*="bg-[#223389]"],
+.public-site main :is(a, button)[class*="bg-[#B7791F]"] {
+    border-radius: 999px 999px 0 0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Component headings must respect their containers, not page-title sizing. */
+.public-site [role="dialog"] h2,
+.public-site #consultation-drawer h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    line-height: 1.05;
+}
+
+.public-site article h2,
+.public-site article h3,
+.public-site .orina-card-hover h2,
+.public-site .orina-card-hover h3 {
+    max-width: 100%;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    line-height: 1.08;
+}
+
+.public-site input,
+.public-site select,
+.public-site textarea,
+.public-site button {
+    max-width: 100%;
+}
+
+/* Keep the original footer palette and apply only the display typography. */
+.public-site > footer h2 {
+    font-size: 1.75rem;
+    letter-spacing: 0;
+}
+
+/* Restrained surface polish shared across the public website. */
+.public-site .orina-home > section.bg-white {
+    background:
+        radial-gradient(circle at 8% 12%, rgba(214, 162, 58, 0.055), transparent 22rem),
+        #fff;
+}
+
+.public-site .orina-home > section.bg-white::before {
+    position: absolute;
+    inset: 0 8% auto;
+    height: 1px;
+    content: "";
+    background: linear-gradient(90deg, transparent, rgba(15, 36, 134, 0.12), transparent);
+}
+
+.public-site .orina-section-heading {
+    position: relative;
+}
+
+.public-site .orina-section-heading .orina-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.public-site .orina-section-heading .orina-eyebrow::before {
+    width: 2rem;
+    height: 2px;
+    flex: none;
+    content: "";
+    background: var(--orina-gold);
+}
+
+.public-site .orina-section-heading.items-center .orina-eyebrow::after {
+    width: 2rem;
+    height: 2px;
+    flex: none;
+    content: "";
+    background: var(--orina-gold);
+}
+
+.public-site .orina-home .orina-card-hover {
+    overflow: hidden;
+    border-radius: 1rem;
+    border-color: rgba(51, 65, 85, 0.14);
+    background-clip: padding-box;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055);
+}
+
+.public-site .orina-home .orina-card-hover:hover {
+    border-color: rgba(183, 121, 31, 0.42);
+    box-shadow: 0 24px 52px rgba(15, 36, 134, 0.14);
+    transform: translateY(-5px);
+}
+
+.public-site .orina-home .orina-process-card {
+    overflow: visible;
+}
+
+.public-site .orina-home article[class*="border"][class*="bg-white"]:not(.orina-card-hover) {
+    border-color: rgba(51, 65, 85, 0.14);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.055);
+}
+
+.public-site .orina-home .orina-image-frame img {
+    transition: transform 500ms ease, filter 500ms ease;
+}
+
+.public-site .orina-home :is(a, article):hover > .orina-image-frame img,
+.public-site .orina-home :is(a, article):hover .orina-image-frame img {
+    transform: scale(1.025);
+    filter: saturate(1.04) contrast(1.02);
+}
+
+.public-site .orina-home :is(a, button) {
+    text-underline-offset: 0.22em;
+}
+
+.public-site .orina-home :is(a, button):focus-visible {
+    outline: 3px solid rgba(214, 162, 58, 0.7);
+    outline-offset: 3px;
+}
+
+.public-site .orina-home section p[class*="uppercase"][class*="text-[#B7791F]"] {
+    letter-spacing: 0.14em;
+}
+
+/* Keep public-page content aligned with the full-width landing-page hero. */
+.public-site .max-w-7xl {
+    max-width: 106rem;
+}
+
+.public-site .orina-hero-carousel-track {
+    width: 100%;
+}
+
+.public-site .orina-hero-carousel-slide {
+    display: none;
+    width: 100%;
+}
+
+.public-site .orina-hero-carousel-slide.is-active {
+    display: grid;
+    animation: orina-hero-fade 600ms ease both;
+}
+
+.public-site .orina-hero-carousel-slide .orina-immigration-hero-title {
+    font-size: 2.25rem;
+    line-height: 1.08;
+}
+
+@media (min-width: 640px) {
+    .public-site .orina-hero-carousel-slide .orina-immigration-hero-title {
+        font-size: 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .public-site .orina-hero-carousel-slide .orina-immigration-hero-title {
+        font-size: 3.75rem;
+    }
+}
+
+@keyframes orina-hero-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .public-site .orina-hero-carousel-slide.is-active {
+        animation: none;
+    }
+}
+
+.public-site .orina-carousel-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 88%;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+}
+
+.public-site .orina-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .public-site .orina-carousel-track {
+        grid-auto-columns: calc((100% - 1.5rem) / 2);
+    }
+}
+
+@media (min-width: 1024px) {
+    .public-site .orina-carousel-track {
+        grid-auto-columns: calc((100% - 3rem) / 3);
+    }
+}
+
+@media (max-width: 639px) {
+    .public-site .orina-section-heading .orina-eyebrow::before,
+    .public-site .orina-section-heading.items-center .orina-eyebrow::after {
+        width: 1.25rem;
+    }
+}
+
+@media (max-width: 1023px) {
+    .public-site > header > nav {
+        min-height: 5.75rem;
+    }
+
+    .public-site > header > div[id="mobile-navigation"] h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .public-site .orina-hero-shell {
+        min-height: 40.5rem;
+    }
+
+    .public-site .orina-hero-shell h1 {
+        font-size: clamp(3.5rem, 18vw, 5.75rem);
+    }
+
+    .public-site .orina-hero-shell > div {
+        text-align: center;
+    }
+
+    .public-site #consultation-drawer aside {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .public-site #consultation-drawer :is(form, aside > div) {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .public-site main :is(a, button)[class*="bg-[#0F2486]"],
+    .public-site main :is(a, button)[class*="bg-[#223389]"],
+    .public-site main :is(a, button)[class*="bg-[#B7791F]"] {
+        white-space: normal;
+        text-align: center;
+    }
 }

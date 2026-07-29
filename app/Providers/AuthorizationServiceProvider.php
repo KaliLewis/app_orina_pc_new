@@ -18,7 +18,7 @@ class AuthorizationServiceProvider extends ServiceProvider
     {
         Gate::before(
             static function (User $user, string $ability): ?bool {
-                return $user->hasRole(Role::SuperAdmin->value)
+                return $user->hasRole(Role::IT->value)
                     ? true
                     : null;
             }

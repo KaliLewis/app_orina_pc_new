@@ -12,12 +12,49 @@
 
 @section('content')
     @php
-        $fallbackImage = asset('images/placeholders/legal-placeholder.webp');
+        $fallbackImage = config('site-images.professional_workspace');
+        $heroSlides = [
+            [
+                'eyebrow' => 'Immigration',
+                'title' => 'A clear path through important immigration decisions',
+                'description' => 'Representation for families, professionals, status matters, citizenship, and humanitarian needs.',
+                'image' => config('site-images.immigration'),
+                'alt' => 'Air travel representing immigration opportunities and family reunification',
+                'href' => route('immigration.index'),
+                'link' => 'Explore Immigration',
+                'icon' => 'family',
+            ],
+            [
+                'eyebrow' => 'Privacy & Compliance',
+                'title' => 'Legal leadership for modern compliance obligations',
+                'description' => 'Practical counsel for privacy programs, contracts, healthcare, AI governance, and regulatory risk.',
+                'image' => config('site-images.privacy_compliance'),
+                'alt' => 'Professional working securely with privacy and compliance information',
+                'href' => route('privacy-compliance.index'),
+                'link' => 'Explore Compliance',
+                'icon' => 'shield',
+            ],
+            [
+                'eyebrow' => 'Legal Resources',
+                'title' => 'Useful guidance before your next legal decision',
+                'description' => 'Explore practical information organized around immigration, privacy, healthcare, and AI governance.',
+                'image' => config('site-images.legal_documents'),
+                'alt' => 'Legal documents and notes prepared for informed decision making',
+                'href' => route('resources'),
+                'link' => 'Browse Resources',
+                'icon' => 'scale',
+            ],
+        ];
     @endphp
+
+    @push('head')
+        <link rel="preload" as="image" href="{{ $heroSlides[0]['image'] }}" fetchpriority="high">
+    @endpush
 
     <div class="orina-home">
     {{-- Hero --}}
     <section class="orina-hero-shell relative overflow-hidden bg-[#F9FFFF]">
+        <div class="orina-hero-photo" style="background-image: url('{{ config('site-images.immigration') }}')" aria-hidden="true"></div>
         <div
             class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-24"
         >
@@ -72,36 +109,67 @@
                 </p>
             </div>
 
-            <div class="relative">
+            <div
+                class="relative"
+                x-data="{ activeSlide: 0, timer: null }"
+                x-init="if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => activeSlide = (activeSlide + 1) % 3, 6500)"
+                @mouseenter="if (timer) { clearInterval(timer); timer = null }"
+                @mouseleave="if (!timer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => activeSlide = (activeSlide + 1) % 3, 6500)"
+                @keydown.right.prevent="activeSlide = (activeSlide + 1) % 3"
+                @keydown.left.prevent="activeSlide = (activeSlide + 2) % 3"
+                aria-roledescription="carousel"
+                aria-label="Featured legal services"
+            >
                 <div
                     class="relative overflow-hidden rounded-lg bg-[#0F2486] p-3 shadow-2xl"
                 >
                     <div class="orina-image-frame aspect-[4/3]">
-                        <x-public.responsive-image
-                            :src="asset('images/home/legal-consultation-placeholder.webp')"
-                            alt="Orina Law P.C. attorney-led legal counsel"
-                            :fallback="$fallbackImage"
-                            loading="eager"
-                        />
+                        @foreach ($heroSlides as $index => $slide)
+                            <div
+                                x-cloak
+                                x-show="activeSlide === {{ $index }}"
+                                x-transition:enter="transition ease-out duration-500"
+                                x-transition:enter-start="opacity-0 scale-[1.02]"
+                                x-transition:enter-end="opacity-100 scale-100"
+                                x-transition:leave="transition ease-in duration-300"
+                                x-transition:leave-start="opacity-100"
+                                x-transition:leave-end="opacity-0"
+                                class="absolute inset-0"
+                            >
+                                <x-public.responsive-image
+                                    :src="$slide['image']"
+                                    :alt="$slide['alt']"
+                                    :fallback="$fallbackImage"
+                                    :loading="$index === 0 ? 'eager' : 'lazy'"
+                                    :fetchpriority="$index === 0 ? 'high' : 'low'"
+                                />
+                            </div>
+                        @endforeach
                     </div>
 
-                    <div class="border-t border-white/20 px-4 py-6 text-white sm:px-6">
-                        <div class="flex items-start gap-4">
-                            <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#D6A23A]">
-                                <x-icons.icon name="shield" />
-                            </span>
-
-                            <div>
-                                <p class="text-base font-bold">
-                                    Attorney-led
-                                </p>
-
-                                <p class="mt-2 max-w-md text-sm leading-6 text-blue-100">
-                                    Counsel for immigration, privacy, and compliance matters.
-                                </p>
+                    @foreach ($heroSlides as $index => $slide)
+                        <div x-cloak x-show="activeSlide === {{ $index }}" class="min-h-[12rem] border-t border-white/20 px-4 py-5 text-white sm:px-6">
+                            <div class="flex items-start gap-4">
+                                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#D6A23A]">
+                                    <x-icons.icon :name="$slide['icon']" />
+                                </span>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wide text-[#D6A23A]">{{ $slide['eyebrow'] }}</p>
+                                    <p class="mt-1 font-serif text-lg font-bold">{{ $slide['title'] }}</p>
+                                    <p class="mt-2 max-w-md text-sm leading-6 text-blue-100">{{ $slide['description'] }}</p>
+                                    <a href="{{ $slide['href'] }}" class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-[#D6A23A]">
+                                        {{ $slide['link'] }} <span aria-hidden="true">→</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    @endforeach
+                </div>
+
+                <div class="mt-4 flex items-center justify-center gap-2" role="tablist" aria-label="Choose featured service">
+                    @foreach ($heroSlides as $index => $slide)
+                        <button type="button" @click="activeSlide = {{ $index }}" class="h-2.5 rounded-full transition-all" :class="activeSlide === {{ $index }} ? 'w-8 bg-[#0F2486]' : 'w-2.5 bg-slate-300 hover:bg-slate-400'" aria-label="Show {{ $slide['eyebrow'] }} slide" :aria-selected="activeSlide === {{ $index }}"></button>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -125,7 +193,7 @@
                     button="Explore Immigration Services"
                     variant="navy"
                     icon="family"
-                    :image="asset('images/home/legal-documents-placeholder.webp')"
+                    :image="config('site-images.immigration')"
                     image-alt="Immigration counsel for family, status, and citizenship matters"
                     image-loading="eager"
                     :points="['Family petitions and reunification', 'Status, residence, and citizenship matters', 'Humanitarian and protection-based processes']"
@@ -139,7 +207,7 @@
                     button="Explore Privacy & Compliance Services"
                     variant="gold"
                     icon="briefcase"
-                    :image="asset('images/home/privacy-compliance-placeholder.webp')"
+                    :image="config('site-images.privacy_compliance')"
                     image-alt="Privacy and compliance counsel for policy, contracts, and governance"
                     image-loading="eager"
                     :points="['Predictable subscription-based counsel', 'Policies, contracts, training, and reporting', 'AI governance, vendor risk, and incident preparedness']"
@@ -230,29 +298,23 @@
                 />
             </div>
 
-            <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ([
                         [
                             'title' => 'Immigration',
-                            'image' => asset('images/home/resource-immigration.webp'),
+                            'image' => config('site-images.immigration'),
                             'alt' => 'Immigration legal documents and case notes',
                             'icon' => 'globe',
                         ],
                         [
                             'title' => 'Data Privacy',
-                            'image' => asset('images/home/privacy-compliance-placeholder.webp'),
+                            'image' => config('site-images.privacy_compliance'),
                             'alt' => 'Data privacy review on a laptop',
                             'icon' => 'lock',
                         ],
                         [
-                            'title' => 'Healthcare Compliance',
-                            'image' => asset('images/home/resource-healthcare.webp'),
-                            'alt' => 'Healthcare compliance documents and medical technology',
-                            'icon' => 'shield',
-                        ],
-                        [
                             'title' => 'AI Governance',
-                            'image' => asset('images/home/resource-ai-governance.webp'),
+                            'image' => config('site-images.ai_governance'),
                             'alt' => 'Artificial intelligence governance technology interface',
                             'icon' => 'spark',
                         ],
@@ -265,7 +327,7 @@
                                     :src="$category['image']"
                                     :alt="$category['alt']"
                                     :fallback="$fallbackImage"
-                                    loading="eager"
+                                    loading="lazy"
                                 />
                             </div>
 

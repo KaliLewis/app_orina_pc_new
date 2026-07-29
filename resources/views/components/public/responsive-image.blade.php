@@ -1,12 +1,19 @@
 @props([
     'src',
     'alt',
-    'fallback' => asset('images/placeholders/legal-placeholder.webp'),
+    'fallback' => config('site-images.professional_workspace'),
     'sources' => [],
     'loading' => 'lazy',
+    'fetchpriority' => null,
+    'fit' => 'cover',
 ])
 
-<picture>
+@php
+    $resolvedFallback = filled($fallback) ? $fallback : '/images/placeholders/legal-placeholder.webp';
+    $resolvedSrc = filled($src) ? $src : $resolvedFallback;
+@endphp
+
+<picture class="block h-full w-full">
     @foreach ($sources as $source)
         <source
             srcset="{{ $source['srcset'] }}"
@@ -16,11 +23,17 @@
     @endforeach
 
     <img
-        src="{{ $src }}"
+        src="{{ $resolvedSrc }}"
         alt="{{ $alt }}"
         loading="{{ $loading }}"
+        @if ($fetchpriority) fetchpriority="{{ $fetchpriority }}" @endif
         decoding="async"
-        {{ $attributes->class('h-full w-full object-cover') }}
-        onerror="this.onerror=null; this.src='{{ $fallback }}';"
+        referrerpolicy="no-referrer"
+        {{ $attributes->class([
+            'h-full w-full',
+            'object-contain' => $fit === 'contain',
+            'object-cover' => $fit !== 'contain',
+        ]) }}
+        onerror="this.onerror=null; this.src='{{ $resolvedFallback }}';"
     >
 </picture>

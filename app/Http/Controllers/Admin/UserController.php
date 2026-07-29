@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreUserRequest;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\User;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -25,22 +26,13 @@ class UserController extends Controller
             ->latest()
             ->paginate(20);
 
-        return view('admin.users.index', compact('users'));
-    }
-
-    /**
-     * Display the user creation form.
-     */
-    public function create(): View
-    {
-        $this->authorize('create', User::class);
-
         $roles = Role::query()
             ->where('guard_name', 'web')
+            ->whereIn('name', ['admin', 'it'])
             ->orderBy('name')
             ->get();
 
-        return view('admin.users.create', compact('roles'));
+        return view('admin.users.index', compact('users', 'roles'));
     }
 
     /**
@@ -81,23 +73,6 @@ class UserController extends Controller
     }
 
     /**
-     * Display the user edit form.
-     */
-    public function edit(User $user): View
-    {
-        $this->authorize('update', $user);
-
-        $roles = Role::query()
-            ->where('guard_name', 'web')
-            ->orderBy('name')
-            ->get();
-
-        $user->load('roles');
-
-        return view('admin.users.edit', compact('user', 'roles'));
-    }
-
-    /**
      * Update a user.
      */
     public function update(
@@ -131,6 +106,21 @@ class UserController extends Controller
         return redirect()
             ->route('admin.users.index')
             ->with('status', "User {$user->name} updated successfully.");
+    }
+
+    /**
+     * Manually verify a user's email address.
+     */
+    public function verifyEmail(User $user): RedirectResponse
+    {
+        $this->authorize('update', $user);
+
+        if (! $user->hasVerifiedEmail()) {
+            $user->markEmailAsVerified();
+            event(new Verified($user));
+        }
+
+        return back()->with('status', "{$user->name}'s email address has been verified.");
     }
 
     /**

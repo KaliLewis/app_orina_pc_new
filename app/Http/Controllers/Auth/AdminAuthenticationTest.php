@@ -36,7 +36,7 @@ class AdminAuthenticationTest extends TestCase
             'email_verified_at' => now(),
         ]);
 
-        $user->assignRole(Role::Administrator->value);
+        $user->assignRole(Role::Admin->value);
 
         $this->actingAs($user)
             ->get('/dashboard')
@@ -49,7 +49,7 @@ class AdminAuthenticationTest extends TestCase
             'email_verified_at' => now(),
         ]);
 
-        $user->assignRole(Role::Administrator->value);
+        $user->assignRole(Role::Admin->value);
 
         $this->actingAs($user)
             ->get('/admin')

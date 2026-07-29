@@ -33,7 +33,7 @@
                     @elseif ($isPrivacy)
                         <button type="button" data-consultation-trigger data-practice="privacy"
                             class="inline-flex items-center justify-center rounded-md bg-[#B7791F] px-6 py-4 text-sm font-bold text-white">
-                            Open Privacy & Compliance Consultation
+                            Open Privacy, Compliance & Audit Consultation
                         </button>
                     @else
                         <a href="{{ route('resources') }}"

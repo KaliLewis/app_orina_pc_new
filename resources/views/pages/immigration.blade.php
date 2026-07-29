@@ -9,7 +9,15 @@
 
 @section('content')
     @php
-        $fallbackImage = asset('images/placeholders/legal-placeholder.webp');
+        $fallbackImage = config('site-images.professional_workspace');
+        $landingServiceImages = \Illuminate\Support\Facades\Schema::hasTable('legal_services')
+            ? \App\Models\LegalService::query()
+                ->where('practice', 'immigration')
+                ->get()
+                ->mapWithKeys(fn (\App\Models\LegalService $service) => [
+                    $service->route_name => $service->imageUrl('primary_image_path'),
+                ])
+            : collect();
     @endphp
 
     <div class="orina-home bg-[#fbfaf6]">
@@ -17,7 +25,7 @@
             <div class="absolute right-0 top-0 h-full w-1/3 bg-[#D6A23A]/10" aria-hidden="true"></div>
 
             <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[1.04fr_0.96fr] lg:px-8 lg:py-28">
-                <div>
+                <div class="order-2 lg:order-1">
                     <p class="text-xs font-bold uppercase text-[#B7791F]">
                         Immigration Law
                     </p>
@@ -47,12 +55,12 @@
                     </p>
                 </div>
 
-                <div class="relative">
+                <div class="relative order-1 lg:order-2">
                     <div class="absolute -right-5 -top-5 h-28 w-28 rounded-lg border-[16px] border-[#D6A23A]/35" aria-hidden="true"></div>
 
                     <div class="orina-image-frame aspect-[4/3] border-[10px] border-white shadow-2xl">
                         <x-public.responsive-image
-                            :src="asset('images/home/legal-consultation-placeholder.webp')"
+                            :src="config('site-images.immigration_hero')"
                             alt="Immigration roadmap for family, status, citizenship, and protection matters"
                             :fallback="$fallbackImage"
                             loading="eager"
@@ -100,7 +108,7 @@
         </section>
 
         <section class="bg-white py-20 sm:py-24">
-            <div class="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:px-8">
+            <div class="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:px-8">
                 <div>
                     <p class="text-xs font-bold uppercase text-[#B7791F]">
                         Services
@@ -110,6 +118,15 @@
                         Immigration support organized around life events
                     </h2>
 
+                    <div class="orina-image-frame mt-7 aspect-[16/9] max-h-72 overflow-hidden">
+                        <x-public.responsive-image
+                            :src="config('site-images.legal_documents')"
+                            alt="Family-based immigration support and client next steps"
+                            :fallback="$fallbackImage"
+                            loading="eager"
+                        />
+                    </div>
+
                     <p class="mt-5 leading-8 text-slate-600">
                         The immigration practice assists clients with family-based immigration, adjustment of status, naturalization, humanitarian matters, and related federal immigration proceedings.
                     </p>
@@ -117,62 +134,78 @@
                     <p class="mt-4 leading-8 text-slate-600">
                         Each matter is approached with clear intake, careful document review, and practical communication around timing, evidence, and next steps.
                     </p>
-
-                    <div class="orina-image-frame mt-9 aspect-[4/3]">
-                        <x-public.responsive-image
-                            :src="asset('images/home/legal-documents-placeholder.webp')"
-                            alt="Family-based immigration support and client next steps"
-                            :fallback="$fallbackImage"
-                            loading="eager"
-                        />
-                    </div>
                 </div>
 
-                <div class="grid gap-5 sm:grid-cols-2">
+                <div class="grid self-start gap-5 sm:grid-cols-2 sm:items-start">
                     @foreach ([
                             ['route' => 'immigration.family', 'icon' => 'family', 'title' => 'Family Immigration', 'text' => 'Family-based petitions, reunification strategy, and related immigration processes for spouses, parents, children, and qualifying relatives.'],
                             ['route' => 'immigration.adjustment', 'icon' => 'globe', 'title' => 'Adjustment of Status', 'text' => 'Guidance for eligible applicants seeking permanent residence from inside the United States.'],
                             ['route' => 'immigration.naturalization', 'icon' => 'scale', 'title' => 'Naturalization', 'text' => 'Preparation and representation through the citizenship process, including eligibility review and interview preparation.'],
                             ['route' => 'immigration.humanitarian', 'icon' => 'shield', 'title' => 'Humanitarian Immigration', 'text' => 'Legal assistance for humanitarian and protection-based matters that require careful fact development.'],
                         ] as $service)
-                        <a href="{{ route($service['route']) }}" class="orina-card-hover group rounded-lg border border-slate-200 bg-[#fbfaf6] p-7">
-                            <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-[#0F2486]/10 text-[#0F2486]">
-                                <x-icons.icon :name="$service['icon']" />
+                        <a href="{{ route($service['route']) }}" class="orina-card-hover group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                            <span class="orina-image-frame block aspect-[16/10] rounded-none">
+                                <x-public.responsive-image
+                                    :src="$landingServiceImages->get($service['route']) ?: config('service-images.' . $service['title'] . '.primary')"
+                                    :alt="$service['title'] . ' legal service'"
+                                    :fallback="$fallbackImage"
+                                    loading="lazy"
+                                    class="transition duration-500 group-hover:scale-105"
+                                />
                             </span>
 
-                            <h3 class="mt-5 font-serif text-2xl font-bold text-slate-950">
-                                {{ $service['title'] }}
-                            </h3>
+                            <span class="flex flex-1 flex-col items-start p-6 sm:p-7">
+                                <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-[#0F2486]/10 text-[#0F2486]">
+                                    <x-icons.icon :name="$service['icon']" />
+                                </span>
 
-                            <p class="mt-3 text-sm leading-7 text-slate-600">
-                                {{ $service['text'] }}
-                            </p>
+                                <span class="mt-5 block font-serif text-2xl font-bold text-slate-950">
+                                    {{ $service['title'] }}
+                                </span>
 
-                            <p class="mt-6 text-sm font-bold text-[#B7791F]">
-                                Learn more
-                                <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-                            </p>
+                                <span class="mt-3 block text-sm leading-7 text-slate-600">
+                                    {{ $service['text'] }}
+                                </span>
+
+                                <span class="mt-6 inline-flex items-center gap-2 rounded-md bg-[#0F2486] px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-[#223389] group-focus-visible:outline-none group-focus-visible:ring-2 group-focus-visible:ring-[#0F2486] group-focus-visible:ring-offset-2">
+                                    Learn more
+                                    <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                                </span>
+                            </span>
                         </a>
                     @endforeach
                 </div>
             </div>
         </section>
 
-        <section class="bg-[#fbfaf6] py-20 sm:py-24">
-            <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:px-8">
-                <div>
-                    <p class="text-xs font-bold uppercase text-[#B7791F]">
-                        Representation focus
-                    </p>
-
-                    <h2 class="mt-4 max-w-3xl font-serif text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">
-                        Immigration counsel for clients who need clarity before filing, responding, or planning.
-                    </h2>
-
-                    <p class="mt-5 leading-8 text-slate-600">
-                        The immigration path is designed for individuals and families who need help understanding eligibility, timing, documentary evidence, and the practical consequences of each step. It also supports professionals and businesses with immigration-related questions tied to employment, family, or status planning.
-                    </p>
-                </div>
+        <section class="relative overflow-hidden bg-[#fbfaf6] py-20 sm:py-24">
+            <div class="pointer-events-none absolute -left-28 top-12 h-72 w-72 rounded-full bg-[#D6A23A]/10 blur-3xl" aria-hidden="true"></div>
+            <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:px-8">
+                <article class="orina-image-frame relative min-h-[34rem] overflow-hidden rounded-2xl border border-slate-200/80 shadow-[0_24px_70px_rgba(15,36,134,0.14)] sm:min-h-[38rem] lg:min-h-full">
+                    <div class="absolute inset-0">
+                        <x-public.responsive-image
+                            :src="config('site-images.immigration')"
+                            alt="Immigration counsel reviewing a client pathway and supporting documents"
+                            :fallback="$fallbackImage"
+                            loading="lazy"
+                            class="transition duration-700 hover:scale-[1.02]"
+                        />
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#07144F]/95 via-[#07144F]/65 to-[#0F2486]/10" aria-hidden="true"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-7 text-white sm:p-10 lg:p-12">
+                        <div class="border-l-4 border-[#D6A23A] pl-5 sm:pl-6">
+                            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#F1C453]">
+                                Representation focus
+                            </p>
+                            <h2 class="mt-4 max-w-3xl font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
+                                Immigration counsel for clients who need clarity before filing, responding, or planning.
+                            </h2>
+                            <p class="mt-5 max-w-3xl text-sm leading-7 text-blue-50 sm:text-base sm:leading-8">
+                                The immigration path is designed for individuals and families who need help understanding eligibility, timing, documentary evidence, and the practical consequences of each step. It also supports professionals and businesses with immigration-related questions tied to employment, family, or status planning.
+                            </p>
+                        </div>
+                    </div>
+                </article>
 
                 <div class="grid gap-4">
                     @foreach ([
@@ -181,9 +214,17 @@
                             ['title' => 'Federal immigration proceedings', 'text' => 'Support related federal immigration matters through careful preparation, communication, and follow-up.'],
                             ['title' => 'Consultation boundaries', 'text' => 'The consultation helps identify next steps, but representation begins only after conflict review, scope approval, and a signed engagement agreement.'],
                         ] as $item)
-                        <article class="rounded-lg border border-slate-200 bg-white p-6">
-                            <h3 class="font-serif text-xl font-bold text-slate-950">{{ $item['title'] }}</h3>
-                            <p class="mt-3 text-sm leading-7 text-slate-600">{{ $item['text'] }}</p>
+                        <article class="orina-card-hover group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+                            <span class="absolute inset-y-0 left-0 w-1 bg-[#0F2486] transition-all group-hover:w-1.5" aria-hidden="true"></span>
+                            <div class="flex items-start gap-4">
+                                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0F2486]/10 font-serif text-sm font-bold text-[#0F2486]">
+                                    {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                                </span>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-slate-950">{{ $item['title'] }}</h3>
+                                    <p class="mt-3 text-sm leading-7 text-slate-600">{{ $item['text'] }}</p>
+                                </div>
+                            </div>
                         </article>
                     @endforeach
                 </div>

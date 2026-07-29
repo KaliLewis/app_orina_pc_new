@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\Permission as PermissionEnum;
 use App\Enums\Role as RoleEnum;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -14,76 +15,62 @@ class RolesAndPermissionsSeeder extends Seeder
     public function run(): void
     {
         $guard = 'web';
-
-        // Clear stale cached permissions before seeding.
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         foreach (PermissionEnum::cases() as $permission) {
-            Permission::findOrCreate(
-                $permission->value,
-                $guard
-            );
+            Permission::findOrCreate($permission->value, $guard);
         }
 
-        // Required so syncPermissions can resolve newly created permissions.
-        app(PermissionRegistrar::class)->forgetCachedPermissions();
+        $admin = Role::findOrCreate(RoleEnum::Admin->value, $guard);
+        $it = Role::findOrCreate(RoleEnum::IT->value, $guard);
 
-        $roles = [
-            RoleEnum::Administrator->value => [
-                PermissionEnum::ViewDashboard,
-                PermissionEnum::ViewUsers,
-                PermissionEnum::CreateUsers,
-                PermissionEnum::UpdateUsers,
-                PermissionEnum::ManageRoles,
-                PermissionEnum::ViewPages,
-                PermissionEnum::CreatePages,
-                PermissionEnum::UpdatePages,
-                PermissionEnum::PublishPages,
-                PermissionEnum::DeletePages,
-            ],
+        $admin->syncPermissions([
+            PermissionEnum::ViewDashboard->value,
+            PermissionEnum::ViewUsers->value,
+            PermissionEnum::CreateUsers->value,
+            PermissionEnum::UpdateUsers->value,
+            PermissionEnum::DeleteUsers->value,
+            PermissionEnum::ManageRoles->value,
+            PermissionEnum::ViewPages->value,
+            PermissionEnum::CreatePages->value,
+            PermissionEnum::UpdatePages->value,
+            PermissionEnum::PublishPages->value,
+            PermissionEnum::DeletePages->value,
+            PermissionEnum::ViewResources->value,
+            PermissionEnum::CreateResources->value,
+            PermissionEnum::UpdateResources->value,
+            PermissionEnum::PublishResources->value,
+            PermissionEnum::DeleteResources->value,
+            PermissionEnum::ViewImmigrationIntakes->value,
+            PermissionEnum::UpdateImmigrationIntakes->value,
+            PermissionEnum::ViewComplianceIntakes->value,
+            PermissionEnum::UpdateComplianceIntakes->value,
+            PermissionEnum::ViewAnalytics->value,
+        ]);
 
-            RoleEnum::Attorney->value => [
-                PermissionEnum::ViewDashboard,
-                PermissionEnum::ViewPages,
-                PermissionEnum::UpdatePages,
-                PermissionEnum::PublishPages,
-                PermissionEnum::ApproveLegalContent,
-            ],
+        $it->syncPermissions(Permission::query()->where('guard_name', $guard)->pluck('name'));
 
-            RoleEnum::ContentManager->value => [
-                PermissionEnum::ViewDashboard,
-                PermissionEnum::ViewPages,
-                PermissionEnum::CreatePages,
-                PermissionEnum::UpdatePages,
-            ],
+        $legacyRoles = Role::query()
+            ->where('guard_name', $guard)
+            ->whereNotIn('name', [RoleEnum::Admin->value, RoleEnum::IT->value])
+            ->get();
 
-            RoleEnum::IntakeManager->value => [
-                PermissionEnum::ViewDashboard,
-                PermissionEnum::ViewImmigrationIntakes,
-                PermissionEnum::UpdateImmigrationIntakes,
-                PermissionEnum::ViewComplianceIntakes,
-                PermissionEnum::UpdateComplianceIntakes,
-            ],
+        foreach ($legacyRoles as $legacyRole) {
+            $replacementId = $legacyRole->name === 'super-admin' ? $it->id : $admin->id;
 
-            RoleEnum::Reviewer->value => [
-                PermissionEnum::ViewDashboard,
-                PermissionEnum::ViewPages,
-                PermissionEnum::ViewResources,
-            ],
-        ];
+            DB::table('model_has_roles')
+                ->where('role_id', $legacyRole->id)
+                ->get()
+                ->each(fn ($assignment) => DB::table('model_has_roles')->insertOrIgnore([
+                    'role_id' => $replacementId,
+                    'model_type' => $assignment->model_type,
+                    'model_id' => $assignment->model_id,
+                ]));
 
-        foreach ($roles as $roleName => $permissions) {
-            $role = Role::findOrCreate($roleName, $guard);
+            DB::table('model_has_roles')->where('role_id', $legacyRole->id)->delete();
 
-            $role->syncPermissions(
-                array_map(
-                    static fn(PermissionEnum $permission): string => $permission->value,
-                    $permissions
-                )
-            );
+            $legacyRole->delete();
         }
-
-        Role::findOrCreate(RoleEnum::SuperAdmin->value, $guard);
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }

@@ -11,11 +11,9 @@
         : 'text-center items-center';
 @endphp
 
-<div class="flex flex-col {{ $alignmentClasses }}">
+<div class="orina-section-heading flex flex-col {{ $alignmentClasses }}">
     @if ($eyebrow)
-        <p
-            class="text-xs font-bold uppercase tracking-[0.2em] text-[#B7791F]"
-        >
+        <p class="orina-eyebrow text-xs font-bold uppercase tracking-[0.2em] text-[#B7791F]">
             {{ $eyebrow }}
         </p>
     @endif

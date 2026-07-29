@@ -24,14 +24,14 @@ class SuperAdminSeeder extends Seeder
         $user = User::query()->updateOrCreate(
             ['email' => $email],
             [
-                'name' => env('SUPER_ADMIN_NAME', 'Super Administrator'),
+                'name' => env('SUPER_ADMIN_NAME', 'IT Administrator'),
                 'password' => Hash::make($password),
                 'email_verified_at' => now(),
             ]
         );
 
         $user->syncRoles([
-            Role::SuperAdmin->value,
+            Role::IT->value,
         ]);
     }
 }

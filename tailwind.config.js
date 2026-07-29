@@ -13,7 +13,7 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Inter', ...defaultTheme.fontFamily.sans],
-                serif: ['Libre Baskerville', ...defaultTheme.fontFamily.serif],
+                serif: ['Barlow Condensed', 'Impact', ...defaultTheme.fontFamily.sans],
             },
 
             colors: {

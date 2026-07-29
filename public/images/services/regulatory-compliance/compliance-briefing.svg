@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract governance legal illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#07144F"/>
+      <stop offset=".58" stop-color="#0F2486"/>
+      <stop offset="1" stop-color="#2f14cf"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F1C453"/>
+      <stop offset="1" stop-color="#B7791F"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020924" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <circle cx="148" cy="120" r="210" fill="#8dbc3f" opacity=".18"/>
+  <circle cx="1060" cy="690" r="270" fill="#D6A23A" opacity=".12"/>
+  <path d="M0 690C230 590 390 760 620 650S970 530 1200 650V800H0Z" fill="#fff" opacity=".06"/>
+  <g filter="url(#shadow)">
+    <rect x="210" y="118" width="780" height="564" rx="44" fill="#F9FFFF" fill-opacity=".97"/>
+    <rect x="246" y="154" width="708" height="492" rx="28" fill="#EEF3FF"/>
+    <path d="M246 236H954" stroke="#D5DFF5" stroke-width="2"/>
+    <circle cx="286" cy="195" r="9" fill="#D6A23A"/>
+    <circle cx="318" cy="195" r="9" fill="#0F2486" opacity=".35"/>
+    <circle cx="350" cy="195" r="9" fill="#0F2486" opacity=".2"/>
+    <g fill="none" stroke="#0F2486" stroke-width="14" stroke-linecap="round">
+  <rect x="360" y="300" width="480" height="300" rx="28" fill="#fff"/>
+  <path d="M430 390h340M430 455h250M430 520h290"/>
+  <circle cx="815" cy="548" r="72" fill="#D6A23A" stroke="#B7791F"/>
+  <path d="m780 548 24 24 46-54" stroke="#fff" stroke-width="18"/>
+</g>
+  </g>
+  <path d="M920 92h92M966 46v92" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+</svg>

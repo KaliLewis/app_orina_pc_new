@@ -1,0 +1,47 @@
+{
+  "id": "/",
+  "name": "Orina Law P.C.",
+  "short_name": "Orina Law",
+  "description": "Immigration representation and attorney-led privacy and compliance counsel.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F9FFFF",
+  "theme_color": "#0F2486",
+  "categories": ["business", "legal", "productivity"],
+  "icons": [
+    {
+      "src": "/images/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Legal Resources",
+      "short_name": "Resources",
+      "url": "/resources",
+      "icons": [{ "src": "/images/pwa/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "About Orina Law",
+      "short_name": "About",
+      "url": "/about",
+      "icons": [{ "src": "/images/pwa/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

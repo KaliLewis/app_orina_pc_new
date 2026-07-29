@@ -40,12 +40,11 @@ class UserPolicy
         }
 
         /*
-         * Prevent administrators from modifying a super administrator.
-         * The super administrator may still modify their own account.
+         * IT accounts hold elevated system access and can only be managed by IT.
          */
         if (
-            $targetUser->hasRole('super-admin')
-            && ! $user->hasRole('super-admin')
+            $targetUser->hasRole('it')
+            && ! $user->hasRole('it')
         ) {
             return false;
         }
@@ -67,10 +66,10 @@ class UserPolicy
             return false;
         }
 
-        // Only a super administrator can delete another super administrator.
+        // Only IT can delete another IT account.
         if (
-            $targetUser->hasRole('super-admin')
-            && ! $user->hasRole('super-admin')
+            $targetUser->hasRole('it')
+            && ! $user->hasRole('it')
         ) {
             return false;
         }

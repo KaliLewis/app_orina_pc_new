@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             RolesAndPermissionsSeeder::class,
+            ContentPageSeeder::class,
+            LegalServiceSeeder::class,
+            ResourceSeeder::class,
             SuperAdminSeeder::class,
         ]);
     }

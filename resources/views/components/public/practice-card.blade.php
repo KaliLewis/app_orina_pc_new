@@ -49,6 +49,7 @@
                 :src="$image"
                 :alt="$imageAlt"
                 :loading="$imageLoading"
+                class="transition duration-500 group-hover:scale-[1.03]"
             />
         </div>
     @endif
@@ -77,13 +78,10 @@
         </p>
 
         @if (count($points) > 0)
-            <ul class="mt-6 grid gap-3 text-sm text-slate-600">
+            <ul class="mt-6 grid gap-3 border-t border-slate-100 pt-5 text-sm text-slate-600">
                 @foreach ($points as $point)
-                    <li class="flex gap-3">
-                        <span class="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full {{ $iconWrapClass }}">
-                            <x-icons.icon name="shield" class="h-3.5 w-3.5" />
-                        </span>
-
+                    <li class="flex gap-3 leading-6">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full {{ $accentClass }}" aria-hidden="true"></span>
                         <span>{{ $point }}</span>
                     </li>
                 @endforeach

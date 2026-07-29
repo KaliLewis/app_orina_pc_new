@@ -12,7 +12,7 @@
 
     <title>{{ config('app.name', 'Orina Law P.C.') }} | Secure Access</title>
 
-    <link rel="icon" type="image/png" href="{{ asset('images/brand/orina-law-icon.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/brand/orina-law-icon.min.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -27,9 +27,9 @@
 
 <body class="min-h-screen bg-[#F9FFFF] font-sans text-slate-900 antialiased">
     <main class="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
-        <section class="relative hidden overflow-hidden bg-[#0F2486] px-10 py-12 text-white lg:flex lg:flex-col lg:justify-between">
-            <a href="{{ route('home') }}" class="relative inline-flex w-fit rounded-md bg-white p-3">
-                <img src="{{ asset('images/brand/orina-law-logo.png') }}" alt="Orina Law P.C." class="h-14 w-auto object-contain">
+        <section class="relative hidden overflow-hidden bg-[#0F2486] bg-cover bg-center px-10 py-12 text-white lg:flex lg:flex-col lg:justify-between" style="background-image: linear-gradient(145deg, rgba(7,20,79,.96), rgba(15,36,134,.86)), url('{{ config('site-images.professional_workspace') }}')">
+            <a href="{{ route('home') }}" class="relative inline-flex w-fit">
+                <img src="{{ asset('images/brand/orina-law-logo.min.png') }}" alt="Orina Law P.C." class="h-14 w-auto object-contain">
             </a>
 
             <div class="relative max-w-xl">
@@ -66,8 +66,8 @@
         <section class="flex min-h-screen items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
             <div class="w-full max-w-md">
                 <div class="mb-8 text-center lg:hidden">
-                    <a href="{{ route('home') }}" class="inline-flex rounded-md bg-white p-3 shadow-sm">
-                        <img src="{{ asset('images/brand/orina-law-logo.png') }}" alt="Orina Law P.C." class="h-14 w-auto object-contain">
+                    <a href="{{ route('home') }}" class="inline-flex">
+                        <img src="{{ asset('images/brand/orina-law-logo.min.png') }}" alt="Orina Law P.C." class="h-14 w-auto object-contain">
                     </a>
                 </div>
 
